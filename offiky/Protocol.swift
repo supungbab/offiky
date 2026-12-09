@@ -39,7 +39,7 @@ enum Limits {
     static let maxName = 20
     static let maxNameBytes = 256
     /// 말풍선이 보여 줄 만큼. 입력란과 수신 검증이 같은 값을 쓴다
-    static let maxChat = 50
+    static let maxChat = 100
     static let maxChatBytes = 2 * 1024
     /// 채널에 있는 동안 들고 있는 채팅 기록 수
     static let maxChatLog = 100
