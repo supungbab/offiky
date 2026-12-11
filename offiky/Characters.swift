@@ -167,6 +167,7 @@ enum Characters {
                   "coffin", "bucket", "spider", "crystal"]),
         ("크리스마스", ["tree", "gift", "snowman", "santa", "rudolph", "stocking", "candycane",
                     "gingerbread", "fireplace", "chimney", "sleigh", "santahat"]),
+        ("자연", ["bamboo"]),
     ]
     static let propNames = propGroups.flatMap(\.names)
     static let props = propNames.map { risingRows($0) }
