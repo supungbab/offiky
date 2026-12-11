@@ -69,7 +69,8 @@ import SpriteKit
     func rebuild(frames: [CGRect] = NSScreen.screens.map(\.visibleFrame)) {
         guard !frames.isEmpty else { return }
         let built = FloorStrip(visibleFrames: frames, main: frames.first)
-        guard built.frames != strip.frames || windows.isEmpty else { return }
+        // 화면이 사라졌다 돌아오는 동안 시스템이 창을 옮겨 두므로 배치가 같아도 실제 창 위치와 비교한다
+        guard built.frames != windows.map(\.frame) else { return }
         // SKView 를 해제하면 SpriteKit display link 큐가 해제된 뷰를 release 해 크래시하므로 만든 창은 재사용한다
         while pool.count < built.frames.count { pool.append(makeWindow()) }
         for (index, window) in pool.enumerated() {

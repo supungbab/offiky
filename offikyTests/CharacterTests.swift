@@ -527,6 +527,17 @@ struct ControlTests {
         #expect(!World.shared.me.isAway && !World.shared.me.isHiding)
     }
 
+    @MainActor @Test func 화면_구성이_같아도_밀려난_오버레이_창은_제자리로_돌아간다() throws {
+        let overlay = OverlayController.shared
+        let frames = NSScreen.screens.map(\.visibleFrame)
+        overlay.rebuild(frames: frames)
+        let window = try #require(overlay.windows.first)
+        let placed = window.frame
+        window.setFrameOrigin(CGPoint(x: placed.minX - 19, y: placed.minY))
+        overlay.rebuild(frames: frames)
+        #expect(window.frame == placed)
+    }
+
     @MainActor @Test func 오토바이는_바닥에서_타고_대시보다_빠르게_달리며_다시_누르면_내린다() {
         let node = node()
         node.jump()
