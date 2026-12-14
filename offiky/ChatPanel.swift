@@ -445,7 +445,9 @@ private struct ChatInputView: View {
             window.setFrame(saved, display: false)
         }
         // 다른 곳을 클릭하면 닫는다. 클릭한 앱이 이미 앞에 있으므로 포커스를 되돌리지 않는다
-        NotificationCenter.default.addObserver(forName: NSWindow.didResignKeyNotification, object: window, queue: .main) { [weak self] _ in
+        // 이모지 창은 다른 프로세스라 키를 가져가도 앱의 keyWindow 가 이 창으로 남는다. 그때는 닫지 않는다
+        NotificationCenter.default.addObserver(forName: NSWindow.didResignKeyNotification, object: window, queue: .main) { [weak self] note in
+            guard NSApp.keyWindow !== note.object as? NSWindow else { return }
             self?.hide(restoringFocus: false)
         }
         return window
