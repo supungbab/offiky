@@ -52,7 +52,8 @@ enum Characters {
         "birb_scarlet", "cat_cheese", "cat_tuxedo", "human_skin", "human_jeans",
         "ghost_white", "ghost_mint", "ghost_pumpkin", "ghost_night", "ghost_ice", "ghost_sakura",
         "human_tan", "human_brown", "human_deep", "slime_green",
-        "slime_water", "slime_berry", "slime_lava", "slime_metal", "slime_grape", "lion_gold", "lion_white", "lion_black"]
+        "slime_water", "slime_berry", "slime_lava", "slime_metal", "slime_grape", "lion_gold", "lion_white", "lion_black",
+        "dino_green", "dino_mint"]
     static var count: Int { names.count }
 
     static func shape(_ design: Int) -> String {
@@ -81,7 +82,8 @@ enum Characters {
                                  "human": "사람",
                                  "ghost": "유령",
                                  "slime": "슬라임",
-                                 "lion": "사자"]
+                                 "lion": "사자",
+                                 "dino": "공룡"]
 
     static func label(_ shape: String) -> String { labels[shape] ?? shape }
 
